@@ -1,229 +1,208 @@
 # GenDFL-ZT: Generative-AI Decentralized Federated Learning with Zero Trust for Privacy-Preserving Intrusion Detection
 
-## About the Project
+## Project Overview
 
-GenDFL-ZT is a privacy-preserving network intrusion detection framework that combines Generative AI, Decentralized Federated Learning (DFL), and Zero Trust Security.
+GenDFL-ZT is a privacy-preserving intrusion detection framework that combines Generative AI, Decentralized Federated Learning (DFL), and Zero Trust Security.
 
-The project uses the CICIDS2017 dataset to identify malicious network traffic while reducing the need to share raw data between clients. It simulates six decentralized peers that collaboratively train an intrusion detection model through peer-to-peer gossip communication.
+The project aims to detect malicious network traffic while reducing the need to share sensitive network data between participating peers.
 
-A 1D-CNN model is used for intrusion detection, while a Conditional Variational Autoencoder (cVAE) generates synthetic network traffic to address class imbalance. Differential privacy techniques and Zero Trust peer verification are incorporated to improve privacy and security.
-
-The implementation and experiments are performed using Python in Google Colab.
+It uses the CICIDS2017 dataset to evaluate intrusion detection performance under clean and poisoned network conditions.
 
 ## Objectives
 
-- Develop a decentralized federated learning framework for network intrusion detection.
-- Preserve data privacy by avoiding direct sharing of raw network traffic.
-- Improve detection performance using synthetic data generation.
-- Implement Zero Trust-based peer verification.
-- Detect and mitigate malicious or poisoned peer updates.
-- Evaluate the proposed framework using machine learning and security metrics.
-
-## Key Features
-
-- **Decentralized Federated Learning:** Uses peer-to-peer gossip communication between six simulated clients.
-- **1D-CNN Model:** Performs network intrusion detection.
-- **Generative AI:** Uses a Conditional Variational Autoencoder (cVAE) to generate synthetic network traffic.
-- **Differential Privacy:** Applies gradient clipping and Gaussian noise.
-- **Zero Trust Security:** Verifies peers before accepting their model updates.
-- **Poisoning Attack Simulation:** Evaluates the framework against malicious peer behaviour.
-- **Weighted Aggregation:** Uses Metropolis-Hastings-based weighted aggregation.
-- **Peer-to-Peer Topologies:** Uses ring and random communication topologies.
-- **Traffic-Level Security Actions:** Determines whether traffic should be ALLOWED, RE-AUTHENTICATED, or QUARANTINED.
+- Develop a privacy-preserving intrusion detection system.
+- Apply decentralized federated learning across multiple peers.
+- Use a Conditional Variational Autoencoder (CVAE) to generate synthetic network traffic.
+- Apply Zero Trust verification to identify and reject malicious peers.
+- Compare the proposed approach with centralized learning, FedAvg, and plain DFL.
+- Evaluate model performance under clean and poisoned conditions.
 
 ## Technologies Used
 
 - Python
-- TensorFlow
+- Google Colab
+- TensorFlow / Keras
 - NumPy
 - Pandas
 - Scikit-learn
-- Imbalanced-learn
 - Matplotlib
-- Seaborn
-- Google Colab
+- CICIDS2017 Dataset
+- Generative AI – CVAE
+- Decentralized Federated Learning
+- Zero Trust Security
 
 ## Dataset
 
-**CICIDS2017 Dataset**
+**Dataset:** CICIDS2017
 
-The project uses the CICIDS2017 dataset for network intrusion detection.
+The CICIDS2017 dataset contains benign and malicious network traffic used for evaluating intrusion detection systems.
 
-The dataset contains benign and malicious network traffic records used to train and evaluate the intrusion detection model.
+The experiment uses preprocessed training and testing data with 30 features.
 
-### Data Preprocessing
+| Dataset | Benign Samples | Attack Samples |
+|---|---:|---:|
+| Training | 1,676,045 | 340,593 |
+| Testing | 419,012 | 85,148 |
 
-The preprocessing steps include:
+## Proposed Methodology
 
-- Data cleaning and preprocessing.
-- Removal of duplicate and invalid records.
-- Feature selection using Mutual Information.
-- Selection of the top 30 features.
-- Min-Max normalization.
-- Binary classification of network traffic.
-- Distribution of data among six simulated clients using a non-IID Dirichlet distribution.
+The proposed GenDFL-ZT framework consists of the following stages:
 
-## System Architecture
+1. **Data Preprocessing:** Load and prepare the CICIDS2017 network traffic dataset.
+2. **Peer Creation:** Simulate six participating peers with distributed data.
+3. **Synthetic Data Generation:** Use a Conditional Variational Autoencoder (CVAE) to generate synthetic network traffic.
+4. **Local Model Training:** Train a 1D-CNN intrusion detection model at the participating peers.
+5. **Decentralized Learning:** Exchange model information through a peer-to-peer network without depending on a central aggregation server.
+6. **Zero Trust Verification:** Verify peer behaviour and reject suspicious or malicious peer connections.
+7. **Performance Evaluation:** Compare the proposed method with centralized learning, FedAvg, and plain DFL.
 
-The proposed GenDFL-ZT framework consists of the following major components:
+## System Configuration
 
-1. **Dataset Preprocessing:** Cleans the CICIDS2017 dataset, selects relevant features, and normalizes the data.
-2. **Client Distribution:** Distributes the preprocessed data among six simulated peers.
-3. **Synthetic Data Generation:** Uses cVAE to generate synthetic traffic samples to address class imbalance.
-4. **Local Model Training:** Each peer trains its own 1D-CNN intrusion detection model.
-5. **Peer-to-Peer Communication:** Peers exchange model updates through decentralized gossip communication.
-6. **Weighted Aggregation:** Applies Metropolis-Hastings-based aggregation to combine model updates.
-7. **Zero Trust Verification:** Verifies peers and rejects suspicious or malicious updates.
-8. **Privacy Protection:** Applies gradient clipping and Gaussian noise.
-9. **Intrusion Detection:** Evaluates network traffic and determines the appropriate security action.
+| Parameter | Configuration |
+|---|---|
+| Dataset | CICIDS2017 |
+| Number of Peers | 6 |
+| Model | 1D-CNN |
+| Model Parameters | 8,609 |
+| Communication Rounds | 10 |
+| Synthetic Data Generator | CVAE |
+| Malicious Peer | Peer 5 |
+| Network Topology | Ring with random chords |
 
-## Methodology
+## Experimental Results
 
-The proposed framework follows these steps:
+The following results were obtained from the project notebook.
 
-1. Load the CICIDS2017 dataset.
-2. Perform data cleaning and preprocessing.
-3. Select the top 30 relevant features using Mutual Information.
-4. Normalize the selected features using Min-Max scaling.
-5. Distribute the data among six clients using a non-IID Dirichlet distribution.
-6. Generate synthetic traffic samples using cVAE.
-7. Train local 1D-CNN models at each simulated peer.
-8. Exchange model updates through ring and random peer-to-peer topologies.
-9. Perform weighted aggregation using the Metropolis-Hastings method.
-10. Apply differential privacy techniques.
-11. Verify peers using Zero Trust security mechanisms.
-12. Evaluate the framework over 10 communication rounds.
+### 1. Accuracy Comparison
 
-## Experimental Scenarios
+| Approach | Clean Accuracy | Poisoned Accuracy |
+|---|---:|---:|
+| Centralized | 96.48% | 96.68% |
+| FedAvg | 95.61% | 91.03% |
+| Plain DFL | 94.79% | 83.11% |
+| **GenDFL-ZT** | **94.39%** | **95.48%** |
 
-The framework evaluates the following scenarios:
+### 2. Precision Comparison
 
-- **Scenario 1: Decentralized Federated Learning without an attacker**  
-  Evaluates the learning process without simulated malicious peers.
+| Approach | Clean Precision | Poisoned Precision |
+|---|---:|---:|
+| Centralized | 82.92% | 84.65% |
+| FedAvg | 88.19% | 98.97% |
+| Plain DFL | 78.27% | 0.00% |
+| **GenDFL-ZT** | **77.60%** | **90.55%** |
 
-- **Scenario 2: Decentralized Federated Learning with a poisoning peer**  
-  Evaluates the effect of malicious model updates on the learning process.
+### 3. Recall Comparison
 
-- **Scenario 3: Proposed GenDFL-ZT Framework**  
-  Evaluates the proposed framework with Zero Trust verification and privacy protection.
+| Approach | Clean Recall | Poisoned Recall |
+|---|---:|---:|
+| Centralized | 99.67% | 98.13% |
+| FedAvg | 85.46% | 47.36% |
+| Plain DFL | 95.70% | 0.00% |
+| **GenDFL-ZT** | **93.91%** | **81.77%** |
 
-- **Baseline Comparison: Centralized SMOTE-based Approach**  
-  Provides a baseline for comparison with the proposed approach.
+### 4. F1-Score Comparison
 
-## Evaluation Metrics
+| Approach | Clean F1-Score | Poisoned F1-Score |
+|---|---:|---:|
+| Centralized | 90.53% | 90.89% |
+| FedAvg | 86.80% | 64.07% |
+| Plain DFL | 86.11% | 0.00% |
+| **GenDFL-ZT** | **84.98%** | **85.94%** |
 
-The framework evaluates performance using the following metrics:
+### 5. Zero Trust Verification Results
 
-### Intrusion Detection Metrics
+| Evaluation | Result |
+|---|---:|
+| Malicious peer links rejected | 30 |
+| Honest links wrongly rejected | 0 |
+| Attack caught – Clean network | 96.72% |
+| Attack caught – Poisoned network | 88.95% |
+| Benign false quarantine – Clean network | 2.32% |
+| Benign false quarantine – Poisoned network | 0.51% |
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Detection Latency
-- Confusion Matrix
+### 6. Synthetic Data Evaluation
 
-### Security and Privacy Metrics
+| Metric | Result |
+|---|---:|
+| Benign feature mean absolute difference | 0.0012 |
+| Attack feature mean absolute difference | 0.0050 |
+| TSTR Accuracy | 43.57% |
+| TSTR Recall | 89.50% |
+| TSTR F1-Score | 34.88% |
 
-- Malicious Peer Rejection Rate
-- Honest Peer False Rejection Rate
-- Attack Blocking Rate
-- Benign False Quarantine Rate
-- Membership Inference AUC
-- Synthetic Data Fidelity
+TSTR refers to Train on Synthetic, Test on Real data.
 
-## Results and Screenshots
+### 7. Membership Inference AUC
 
+| Approach | Clean AUC | Poisoned AUC |
+|---|---:|---:|
+| Centralized | 0.5000 | 0.5189 |
+| FedAvg | 0.4958 | 0.5246 |
+| Plain DFL | 0.4888 | 0.5000 |
+| **GenDFL-ZT** | **0.4868** | **0.4906** |
 
-### 1. Training Performance
+## Key Findings
 
-<img width="837" height="258" alt="image" src="https://github.com/user-attachments/assets/65536416-d30a-4f45-acbf-1f921d2dee7d" />
+- GenDFL-ZT achieved 95.48% accuracy under the poisoned evaluation.
+- The proposed approach achieved an F1-score of 85.94% under poisoned conditions.
+- The Zero Trust verification experiment rejected 30 malicious peer links.
+- No honest peer links were wrongly rejected in the reported verification experiment.
+- The membership inference AUC for GenDFL-ZT was 0.4868 under clean conditions and 0.4906 under poisoned conditions.
+- The results demonstrate the potential of combining decentralized learning, synthetic data generation, and Zero Trust verification.
 
-### 2. Zero Trust Verification
-
-<img width="1110" height="527" alt="image" src="https://github.com/user-attachments/assets/fd775c5c-e3d9-4308-b0ec-cb4c7b2f1ea2" />
-
-
-### 3. Final Evaluation Results
-
-<img width="513" height="552" alt="image" src="https://github.com/user-attachments/assets/39b8ceb5-fe2b-4b9b-8f00-924057a5f725" />
-
-
-## Advantages
-
-- Protects data privacy during collaborative model training.
-- Supports decentralized model learning.
-- Addresses class imbalance through synthetic data generation.
-- Identifies suspicious peers and malicious updates.
-- Evaluates resilience against model poisoning attacks.
-- Combines intrusion detection with Zero Trust security.
-
-## Limitations
-
-- The six peers are simulated within a single execution environment.
-- The project does not implement communication between physically separate machines.
-- A physical Software-Defined Networking (SDN) controller is not deployed.
-- The results are based on the implemented experimental setup and CICIDS2017 dataset.
-
-## Future Enhancements
-
-- Deploy peers across multiple physical or virtual machines.
-- Integrate with a real-time Software-Defined Networking environment.
-- Implement real-time network traffic monitoring.
-- Improve peer authentication and trust evaluation.
-- Extend the framework to additional intrusion detection datasets.
-- Evaluate scalability with a larger number of decentralized peers.
-
-## How to Run the Project
-
-This project was implemented and executed using **Google Colab**.
-
-### Step 1: Open the Notebook
-
-Open the project notebook:
-
-`notebooks/GenDFL_ZT_CICIDS2017.ipynb`
-
-### Step 2: Open in Google Colab
-
-Upload the notebook to Google Colab or open it directly from the GitHub repository using Google Colab.
-
-### Step 3: Install Required Libraries
-
-Run the installation commands provided in the notebook to install the required Python libraries.
-
-### Step 4: Upload or Access the Dataset
-
-Download the CICIDS2017 dataset and provide the required dataset files in the location specified in the notebook.
-
-### Step 5: Execute the Notebook
-
-Run all notebook cells sequentially, starting from data preprocessing through model training, decentralized learning, Zero Trust verification, and performance evaluation.
-
-### Step 6: View the Results
-
-Review the generated evaluation metrics, graphs, confusion matrix, and other experimental outputs in Google Colab.
-
-**Note:** The project was developed and tested in Google Colab. The notebook contains the implementation and execution workflow.
+*Note: These values are the experimental outputs recorded in the project notebook. They represent this particular simulation and should not be interpreted as a guarantee of performance in real-world networks.*
 
 ## Project Structure
 
-<img width="1199" height="1312" alt="image" src="https://github.com/user-attachments/assets/71928ceb-47dd-4e01-9e69-feb1276692ac" />
+```text
+MINIPROJECT/
+│
+├── GenDFL_ZT_CICIDS2017_Checkpointed_Colab_(1).ipynb
+│
+└── README.md
+```
 
+## How to Run the Project
 
-## Acknowledgement
+1. Open the notebook in Google Colab.
+2. Mount Google Drive if required.
+3. Place the CICIDS2017 dataset in the expected Google Drive folder.
+4. Run the notebook cells in sequence.
+5. Execute the preprocessing and model-training stages.
+6. Run the decentralized learning and Zero Trust verification experiments.
+7. Review the generated performance metrics and plots.
 
-We would like to acknowledge the Canadian Institute for Cybersecurity for providing the CICIDS2017 dataset used in this project.
+## Conclusion
 
-We also acknowledge the developers and contributors of the open-source Python libraries and frameworks that supported the implementation and experimentation of this project.
+GenDFL-ZT combines Generative AI, Decentralized Federated Learning, and Zero Trust Security to develop a privacy-preserving intrusion detection framework.
 
-## Project Team
+The experimental results show that the proposed approach maintains better performance than plain DFL under the poisoned evaluation, while its Zero Trust verification mechanism identifies and rejects malicious peer links.
+
+This project demonstrates a promising approach to improving security and privacy in distributed network intrusion detection.
+
+## Future Enhancements
+
+- Deploy the framework in a real distributed network environment.
+- Evaluate the model using additional intrusion detection datasets.
+- Improve the synthetic traffic generation process.
+- Explore more advanced Zero Trust verification mechanisms.
+- Test the framework against additional types of adversarial attacks.
+- Improve scalability by increasing the number of participating peers.
+
+## Team Members
 
 - **Sirisha P**
 - **Dhanashree A**
 - **Mrudhula CS**
 
-## License
+## Institution
 
-This project is intended for academic and educational purposes.
+Saveetha Engineering College  
+Department of Computer Science and Engineering
 
+## References
+
+- CICIDS2017 Dataset – Canadian Institute for Cybersecurity.
+- Research literature on Federated Learning and Decentralized Federated Learning.
+- Research literature on Zero Trust Security.
+- Research literature on Generative AI and Conditional Variational Autoencoders.
