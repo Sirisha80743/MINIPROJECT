@@ -1,4 +1,5 @@
-# GenDFL-ZT: Generative-AI Decentralized Federated Learning with Zero Trust for Privacy-Preserving Intrusion Detection
+# FEDERATED DEEP LEARNING WITH ZERO TRUST SECURITY FOR PRIVACY-PRESERVING INTRUSION DETECTION IN SOFTWARE-DEFINED ENTERPRISE NETWORKS
+
 
 ## Project Overview
 
